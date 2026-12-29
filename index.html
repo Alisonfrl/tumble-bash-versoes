@@ -3,208 +3,486 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tumble Bash: baixe o jogo para Windows</title>
-<meta name="description" content="Party game de minigames para até 8 jogadores, com bots, no mesmo PC ou online. Grátis para Windows.">
+<title>Tumble Bash: jogo de festa 3D grátis para Windows</title>
+<meta name="description" content="Jogo de festa 3D grátis para Windows, em português. Festa, Trocação, Corrida e Battle Royale, online, na mesma tela ou contra bots.">
 <meta property="og:title" content="Tumble Bash">
-<meta property="og:description" content="32 minigames, 105 mapas e até 8 jogadores. Grátis para Windows.">
+<meta property="og:description" content="31 minigames, Battle Royale em duas ilhas e até 8 jogadores. Grátis para Windows.">
 <meta property="og:image" content="https://alisonfrl.github.io/tumble-bash-versoes/img/capa.webp">
 <meta name="theme-color" content="#1c1e2b">
 <link rel="icon" href="icone.ico">
 <link rel="preload" href="fredoka.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/capa.webp" as="image" fetchpriority="high">
 <style>
 @font-face { font-family: Fredoka; src: url(fredoka.woff) format("woff"); font-weight: 300 700; font-display: swap; }
-:root { --tinta: #1c1e2b; --ouro: #edbf54; --vermelho: #c93f33; --gelo: #dff0f5; --papel: #fbf7ec; --margem: clamp(20px, 5vw, 80px); }
+:root {
+  --tinta: #1c1e2b; --tinta-2: #2a2d3f; --papel: #fbf7ec; --ouro: #edbf54; --ouro-2: #d9a63a; --vermelho: #c93f33; --vermelho-2: #7f221a;
+  --ceu: #dff0f5; --m: clamp(20px, 5vw, 72px); --vao: clamp(52px, 6.4vw, 92px); --raio: 18px; --barra: 64px; --logo-barra: 30px; --logo-topo: clamp(150px, 26vh, 260px); --lado: max(var(--m), calc((100vw - 1360px) / 2));
+}
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { font: 400 1.125rem/1.55 Fredoka, "Trebuchet MS", sans-serif; color: var(--tinta); background: var(--gelo); }
-h1, h2, h3 { font-weight: 600; line-height: 1.08; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
-p { max-width: 62ch; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 16px); }
+body { font: 400 1.125rem/1.5 Fredoka, "Trebuchet MS", sans-serif; color: var(--tinta); background: var(--papel); overflow-x: hidden; }
+h1, h2, h3 { font-weight: 600; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); letter-spacing: -.01em; }
+p { max-width: 56ch; text-wrap: pretty; }
 a { color: inherit; }
+img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 4px solid var(--tinta); outline-offset: 3px; }
+ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+.escuro :focus-visible { outline-color: var(--ouro); }
+.faixa { padding: var(--vao) var(--m); }
+.miolo { max-width: 1360px; margin-inline: auto; }
+.cabeca { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 40px); }
+.cabeca p { font-size: 1.25rem; }
+.escuro { background: var(--tinta); color: var(--papel); }
+.pular { position: absolute; left: 12px; top: -80px; z-index: 30; padding: 10px 16px; background: var(--ouro); color: var(--tinta); border-radius: 10px; font-weight: 600; }
+.pular:focus { top: 10px; }
 
-.topo { position: relative; min-height: min(100svh, 980px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  padding: 28px var(--margem) clamp(110px, 15vw, 190px); color: var(--papel); background: var(--tinta) url(img/capa.webp) 100% 70% / cover; overflow: hidden; }
-.topo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(75deg, rgb(28 30 43 / .88) 0, rgb(28 30 43 / .6) 42%, transparent 72%); }
-.topo > * { position: relative; }
-.topo :focus-visible { outline-color: var(--papel); }
-.topo .marca { width: min(420px, 72vw); display: block; }
-.topo h1 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); max-width: 12ch; }
-.topo p { margin: 18px 0 28px; font-size: 1.25rem; max-width: 40ch; }
-.baixar { display: inline-block; padding: 18px 34px 20px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; text-decoration: none; color: #fff;
-  background: var(--vermelho); border-radius: 14px; box-shadow: 0 7px 0 #7f221a; transition: transform .1s, box-shadow .1s; }
-.baixar:hover { transform: translateY(2px); box-shadow: 0 5px 0 #7f221a; }
-.baixar:active { transform: translateY(7px); box-shadow: none; }
-.topo .ficha { margin: 24px 0 0; font-size: 1rem; }
+/* Botão de baixar: o mesmo em toda a página. */
+.baixar { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px 18px; font-size: 1.4rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  color: #fff; background: var(--vermelho); border-radius: 14px; box-shadow: 0 6px 0 var(--vermelho-2); transition: transform .12s, box-shadow .12s, background .12s; }
+.baixar::before { content: ""; width: .8em; height: .9em; background: currentColor; clip-path: polygon(35% 0, 65% 0, 65% 45%, 100% 45%, 50% 82%, 0 45%, 35% 45%, 35% 0, 0 90%, 0 100%, 100% 100%, 100% 90%, 0 90%); }
+.baixar:hover { background: #d4493c; transform: translateY(2px); box-shadow: 0 4px 0 var(--vermelho-2); }
+.baixar:active { transform: translateY(6px); box-shadow: none; }
+.baixar.pequeno { padding: 9px 18px 10px; font-size: 1.05rem; border-radius: 11px; box-shadow: 0 4px 0 var(--vermelho-2); }
+.baixar.pequeno:hover { box-shadow: 0 2px 0 var(--vermelho-2); }
+.baixar.pequeno:active { transform: translateY(4px); box-shadow: none; }
 
-/* O chão que some: os ladrilhos entre o topo e a lista de minigames. */
-.chao { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(60px, 9vw, 120px); display: flex; align-items: flex-end; }
-.chao i { flex: 1; height: calc(var(--a) * 1%); background: var(--ouro); border-radius: 10px 10px 0 0; box-shadow: inset 0 8px 0 #f8dc95; }
+/* Barra fixa: o baixar fica à mão em qualquer ponto. */
+.barra { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--barra); display: flex; align-items: center; gap: 28px; padding-inline: var(--lado); }
+.barra .casa { display: flex; align-items: center; margin-right: auto; padding: 6px 0; }
+.barra .casa img { height: var(--logo-barra); width: auto; }
+.barra nav { display: flex; gap: 26px; }
+.barra nav a { text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 10px 0; background: linear-gradient(var(--ouro), var(--ouro)) 0 86% / 0 3px no-repeat; transition: background-size .2s; }
+.barra nav a:hover { background-size: 100% 3px; }
 
-.jogos { background: var(--ouro); padding: clamp(40px, 6vw, 80px) var(--margem) clamp(56px, 8vw, 112px); }
-.jogos > p { margin: 14px 0 36px; }
-.vitrine { display: grid; grid-template-columns: minmax(230px, 300px) 1fr; gap: clamp(20px, 3vw, 48px); align-items: start; }
-.lista { display: grid; gap: 4px; }
-.lista button { text-align: left; padding: 9px 16px; border: 0; border-radius: 10px; background: none; font-size: 1.25rem; font-weight: 500; }
-.lista button:hover { background: rgb(255 255 255 / .35); }
-.lista button[aria-pressed=true] { background: var(--tinta); color: var(--papel); }
-.palco img { display: block; width: 100%; aspect-ratio: 1240 / 698; object-fit: cover; border-radius: 18px; background: #c99a2f; }
-.palco h3 { font-size: 1.75rem; margin: 22px 0 6px; }
-.mapas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.mapas button { padding: 7px 15px; border: 2px solid var(--tinta); border-radius: 99px; background: none; font-size: 1rem; font-weight: 500; }
-.mapas button[aria-pressed=true] { background: var(--tinta); color: var(--papel); }
+/* Topo: a imagem inteira em cima, o texto embaixo. Nada cobre os rostos. */
+.topo { display: grid; grid-template-columns: minmax(0, 3.6fr) minmax(0, 8.4fr); padding: calc(var(--barra) + 16px) 20px 36px var(--lado); }
+.palco-topo { position: relative; order: 2; align-self: center; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 24px; background: #8fc3e6; }
+.palco-topo img, .palco-topo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.palco-topo img { --foco: 100% 100%; transform: scale(1.18); transform-origin: 100% 100%; }
+.palco-topo video { opacity: 0; transition: opacity .6s; }
+.palco-topo video.rodando { opacity: 1; }
+.palco-topo .pausa { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--tinta); display: grid; place-items: center; }
+.palco-topo .pausa::before { content: ""; width: 14px; height: 16px; border-inline: 5px solid var(--papel); }
+.palco-topo .pausa[aria-pressed=true]::before { border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: var(--papel); width: 0; height: 0; margin-left: 4px; }
+.pe-topo { display: grid; align-content: center; gap: clamp(28px, 4vh, 44px); padding: 32px clamp(24px, 4vw, 64px) 32px 0; }
+.logo-topo { width: auto; height: auto; max-width: min(520px, 100%); max-height: var(--logo-topo); }
+.pe-topo h1 span { display: block; margin-top: clamp(18px, 3vh, 28px); font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 500; line-height: 1.18; max-width: 20ch; }
+.pe-topo .acao { display: grid; justify-items: start; gap: 16px; }
+.ficha { font-size: 1rem; color: #c9cbd8; }
 
-.royale { background: var(--papel); padding: clamp(56px, 8vw, 112px) var(--margem); }
-.royale > p { margin: 14px 0 36px; }
-.fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
-.fotos img { width: 100%; border-radius: 18px; display: block; }
-.fotos figcaption { margin-top: 12px; font-weight: 500; }
+/* Modos */
+.modos { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(16px, 2vw, 28px); }
+.modo { grid-column: span 7; display: grid; gap: 16px; text-decoration: none; transition: transform .2s; }
+.modo:nth-child(2), .modo:nth-child(3) { grid-column: span 5; }
+.modo:hover { transform: translateY(-2px); }
+.quadro { display: block; height: clamp(240px, 29vw, 400px); border-radius: var(--raio); overflow: hidden; background: var(--ceu); }
+.quadro img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.modo:hover img, .ilha:hover img, .visao:hover img { transform: scale(1.03); }
+.modo:nth-child(2) img { transform: scale(1.28); transform-origin: 28% 92%; }
+.modo:nth-child(2):hover img { transform: scale(1.32); }
+.rotulo { display: block; max-width: 46ch; }
+.rotulo strong { display: block; width: fit-content; font-size: 1.7rem; font-weight: 600; line-height: 1.15; margin-bottom: 2px; background: linear-gradient(var(--vermelho), var(--vermelho)) 0 100% / 0 4px no-repeat; transition: background-size .25s; }
+.modo:hover .rotulo strong { background-size: 100% 4px; }
 
-.juntos { padding: clamp(56px, 8vw, 112px) var(--margem); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(28px, 5vw, 88px); align-items: center; }
-.juntos img { width: 100%; border-radius: 18px; display: block; }
-.juntos dl { margin-top: 28px; display: grid; gap: 20px; }
-dt { font-weight: 600; font-size: 1.25rem; }
-dd { margin: 0; max-width: 52ch; }
+/* Battle Royale */
+.gigante { font-size: clamp(2.6rem, 7.4vw, 6.25rem); }
+.gigante span { display: block; color: var(--ouro); }
+.salto { border-radius: var(--raio); overflow: hidden; aspect-ratio: 21 / 9; background: #7fb6dd; }
+.salto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.ilhas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); margin-top: clamp(16px, 2vw, 28px); }
+.ilha .quadro, .visao .quadro { height: auto; aspect-ratio: 16 / 9; }
+.ilha h3, .visao h3, .revanche h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.ilha h3 { margin: 18px 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.ilha h3 small { font-size: 1.05rem; font-weight: 500; color: var(--ouro); }
+.ilha p, .visao p { color: #d6d8e3; }
+.dupla { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(16px, 2vw, 28px); margin-top: clamp(32px, 3.4vw, 48px); align-items: stretch; }
+.visao h3 { margin: 18px 0 6px; }
+.revanche { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 3vw, 40px); border-radius: var(--raio); background: var(--ouro); color: var(--tinta); }
+.revanche .grande { font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -.01em; max-width: 13ch; }
+.revanche ul { display: grid; gap: 12px; }
+.revanche li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline; padding-top: 12px; border-top: 2px solid rgb(28 30 43 / .25); }
+.revanche li strong { font-weight: 600; }
 
-.instalar { background: var(--tinta); color: var(--papel); padding: clamp(56px, 8vw, 112px) var(--margem); }
-.instalar :focus-visible { outline-color: var(--papel); }
-.instalar ol { margin: 32px 0 40px; padding: 0; list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); }
-.instalar li { counter-increment: passo; }
-.instalar li::before { content: counter(passo); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px; border-radius: 10px; font-size: 1.6rem; font-weight: 600; background: var(--ouro); color: var(--tinta); }
-.instalar li strong { display: block; font-size: 1.3rem; font-weight: 600; }
+/* Operadores: retratos grandes, todos da mesma altura, pés na mesma linha. */
+.operadores { background: var(--ouro); }
+.fila { --alt: clamp(250px, 24.5vw, 370px); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(28px, 3vw, 44px) 0; }
+.fila li { flex: 0 0 20%; min-width: 0; display: grid; grid-template-rows: var(--alt) auto auto; justify-items: center; text-align: center; }
+.fila img, .fila svg { height: var(--alt); width: auto; max-width: none; transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); }
+.fila svg { fill: rgb(28 30 43 / .28); }
+.fila li:hover img, .fila li:hover svg { transform: scale(1.05); }
+.fila strong { width: 100%; padding-top: 14px; border-top: 4px solid var(--tinta); font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.15; }
+.fila span { font-size: 1rem; color: #4d3c0e; }
 
-.controles { padding: clamp(56px, 8vw, 112px) var(--margem); }
-table { width: min(100%, 860px); margin-top: 28px; border-collapse: collapse; }
-th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 2px solid #b9d9e2; font-weight: 400; }
-thead th { font-weight: 600; }
-footer { padding: 28px var(--margem); font-size: 1rem; background: #b9d9e2; }
+/* Minigames: foto grande de um lado, mosaico do outro. */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.filtros button { padding: 8px 18px 9px; border: 2px solid var(--tinta); border-radius: 99px; background: none; font-weight: 500; font-size: 1rem; transition: background .15s, color .15s; }
+.filtros button:hover { background: rgb(28 30 43 / .08); }
+.filtros button[aria-pressed=true] { background: var(--tinta); color: var(--papel); }
+.vitrine { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.destaque img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio); background: var(--ceu); }
+.destaque .linha { display: flex; align-items: center; gap: 12px; margin: 20px 0 8px; }
+.destaque h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-right: auto; }
+.destaque .seta { flex: none; width: 46px; height: 46px; border: 2px solid var(--tinta); border-radius: 50%; background: none; display: grid; place-items: center; transition: background .15s, color .15s, transform .1s; }
+.destaque .seta::before { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 3px 3px 0 0; transform: rotate(45deg); margin-left: -4px; }
+.destaque .seta.volta::before { transform: rotate(-135deg); margin-left: 4px; }
+.destaque .seta:hover { background: var(--tinta); color: var(--papel); }
+.destaque .seta:active { transform: scale(.94); }
+.destaque .mapas { margin-top: 12px; font-size: 1rem; color: #55586b; max-width: 60ch; }
+.mosaico { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mosaico button { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--ceu); aspect-ratio: 16 / 9; position: relative; transition: transform .15s, opacity .2s; }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; }
+.mosaico button:hover { transform: translateY(-2px); }
+.mosaico button[aria-pressed=true]::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--vermelho); border-radius: 10px; }
+.mosaico button.fora { opacity: .22; }
 
-@media (max-width: 820px) {
-  .vitrine, .fotos, .juntos, .instalar ol { grid-template-columns: minmax(0, 1fr); }
-  .lista { display: flex; flex-wrap: wrap; }
-  .lista button { font-size: 1.05rem; padding: 7px 13px; }
-  th, td { font-size: .875rem; padding-right: 8px; overflow-wrap: anywhere; }
-  .topo { background-position: 78% 70%; }
-  .topo::before { background: rgb(28 30 43 / .66); }
+/* Como jogar */
+.jogar { background: var(--ceu); }
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); counter-reset: passo; }
+.passos li { counter-increment: passo; padding-top: 18px; border-top: 4px solid var(--tinta); }
+.passos li::before { content: counter(passo); display: block; font-size: 3rem; font-weight: 600; line-height: 1; margin-bottom: 10px; color: var(--vermelho); }
+.passos strong, .jeitos strong { display: block; font-size: 1.4rem; font-weight: 600; margin-bottom: 4px; }
+.turma { margin-top: clamp(40px, 5vw, 64px); }
+.turma h3, .controles h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 20px; }
+.jeitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+.jeitos li { padding: 22px 24px 26px; border-radius: var(--raio); background: #fff; border-top: 10px solid var(--cor); }
+.controles { margin-top: clamp(40px, 5vw, 64px); }
+.controles .topo-c { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.controles h3 { margin: 0; }
+.teclas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.teclas > div:first-child { grid-column: span 2; }
+.teclas > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #fff; }
+.teclas dt { font-weight: 500; }
+.teclas dd { margin: 0; }
+kbd { font: inherit; font-weight: 600; font-size: 1rem; padding: 5px 12px 6px; border-radius: 9px; background: var(--tinta); color: var(--papel); box-shadow: 0 3px 0 #000; white-space: nowrap; }
+.teclas[data-ver=teclado] kbd:not([data-d=teclado]), .teclas[data-ver=xbox] kbd:not([data-d=xbox]), .teclas[data-ver=ps] kbd:not([data-d=ps]) { display: none; }
+
+/* Fecho e rodapé */
+.fecho { text-align: center; padding-bottom: clamp(40px, 5vw, 64px); }
+.fecho .cena { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--raio); margin-bottom: clamp(36px, 5vw, 64px); }
+.fecho h2 { font-size: clamp(2.6rem, 8vw, 6.5rem); }
+.fecho p { margin: 18px auto 30px; font-size: 1.25rem; }
+.fecho .ficha { margin: 22px auto 0; font-size: 1rem; }
+.rodape { margin-top: var(--vao); padding-top: 22px; border-top: 2px solid var(--tinta-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 1rem; color: #c9cbd8; text-align: left; }
+.rodape a { padding: 10px 0; }
+
+@media (max-width: 1000px) {
+  .barra nav { display: none; }
+  .topo { display: block; min-height: 0; padding: var(--barra) 0 0; }
+  .palco-topo { border-radius: 0; aspect-ratio: 3 / 2; }
+  .pe-topo { grid-template-columns: 1fr auto; align-items: center; padding: 28px var(--m) 32px; }
+  .pe-topo h1 span { max-width: 30ch; font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+  .pe-topo .acao { justify-items: end; }
+  .teclas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fila { --alt: clamp(190px, 38vw, 330px); }
+  .fila li { flex-basis: 33.33%; }
+  .vitrine { grid-template-columns: minmax(0, 1fr); }
+  .mosaico { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  :root { --barra: 58px; --logo-barra: 26px; --logo-topo: 170px; }
+  .pe-topo { grid-template-columns: minmax(0, 1fr); }
+  .pe-topo .acao { justify-items: stretch; }
+  .baixar:not(.pequeno) { justify-content: center; }
+  .modos { grid-template-columns: minmax(0, 1fr); }
+  .modo, .modo:nth-child(2), .modo:nth-child(3) { grid-column: auto; }
+  .quadro { height: auto; aspect-ratio: 16 / 9; }
+  .salto { aspect-ratio: 4 / 3; }
+  .ilhas, .dupla, .passos, .jeitos, .teclas { grid-template-columns: minmax(0, 1fr); }
+  .teclas > div:first-child { grid-column: auto; }
+  .dupla { gap: 32px; }
+  .mosaico { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fila { --alt: 62vw; }
+  .fila li { flex-basis: 50%; }
+  .filtros button, .rodape a { min-height: 44px; }
+  .fecho .baixar { width: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .chao i { animation: cair .5s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(var(--n) * 45ms); }
-  @keyframes cair { from { transform: translateY(100%); } }
+  .topo .palco-topo { animation: abrir 1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .pe-topo > * { animation: subir .6s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
+  .pe-topo > .acao { animation-delay: .4s; }
+  @keyframes abrir { from { transform: scale(.96); opacity: 0; } }
+  @keyframes subir { from { transform: translateY(18px); opacity: 0; } }
+  /* Um só momento: os operadores entram em fila quando a seção aparece. */
+  .anima .fila img, .anima .fila svg { transform: scale(.9); }
+  .anima .fila.entrou img, .anima .fila.entrou svg { transform: none; transition-delay: calc(var(--n) * 60ms); }
+  .anima .fila.entrou li:hover img, .anima .fila.entrou li:hover svg { transform: scale(1.05); transition-delay: 0s; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .baixar { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
-<header class="topo">
-  <img class="marca" src="logo-fundo-escuro.svg" alt="Tumble Bash" width="1163" height="208">
-  <div>
-    <h1>Derrube os amigos antes que derrubem você</h1>
-    <p>32 minigames e 105 mapas para até 8 jogadores. Chame a turma ou jogue contra os bots.</p>
-    <a class="baixar" href="https://github.com/Alisonfrl/tumble-bash-versoes/releases/latest/download/TumbleBash.exe">Baixar para Windows</a>
-    <p class="ficha" id="ficha">Grátis, para Windows 10 ou 11 de 64 bits</p>
-  </div>
-  <div class="chao" aria-hidden="true"></div>
+<a class="pular" href="#modos">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="boneco" viewBox="0 0 100 150"><ellipse cx="50" cy="46" rx="38" ry="36"/><path d="M30 78h40c9 0 15 8 15 20l2 22c0 5-6 6-8 1l-4-15v38c0 8-11 8-12 0l-2-26h-2l-2 26c-1 8-12 8-12 0v-38l-4 15c-2 5-8 4-8-1l2-22c0-12 6-20 15-20z"/></symbol></svg>
+
+<header class="barra escuro">
+  <!-- Logo da barra: uma linha. Troque o arquivo em LOGO_BARRA, no montar_site.py. -->
+  <a class="casa" href="#topo"><img src="logo-barra.svg" width="1163" height="208" alt="Tumble Bash"></a>
+  <nav aria-label="Seções">
+    <a href="#modos">Modos</a>
+    <a href="#royale">Battle Royale</a>
+    <a href="#operadores">Operadores</a>
+    <a href="#minigames">Minigames</a>
+    <a href="#jogar">Como jogar</a>
+  </nav>
+  <a class="baixar pequeno" href="https://github.com/Alisonfrl/tumble-bash-versoes/releases/latest/download/TumbleBash.exe">Baixar</a>
 </header>
 
 <main>
-<section class="jogos">
-  <h2>Escolha um minigame para ver</h2>
-  <p>Na Festa eles são sorteados, um diferente do outro. Você também monta partidas só de tiro ou só de corrida.</p>
-  <div class="vitrine">
-    <div class="lista" role="group" aria-label="Minigames"></div>
-    <div class="palco">
-      <img id="foto" src="img/ruina_vulcao.webp" width="1240" height="698" alt="">
-      <div aria-live="polite"><h3 id="nome"></h3><p id="objetivo"></p></div>
-      <div class="mapas" role="group" aria-label="Mapas"></div>
+<section class="topo escuro" id="topo">
+  <div class="palco-topo" data-video="abertura.mp4">
+    <img src="img/capa.webp" width="1920" height="1080" fetchpriority="high" alt="Sete operadores do Tumble Bash lado a lado na praça da Cidade Serena">
+  </div>
+  <div class="pe-topo">
+    <!-- Logo do topo: aceita logo alta ou quase quadrada. Troque o arquivo em LOGO_TOPO, no montar_site.py. -->
+    <h1><img class="logo-topo" src="logo-topo.svg" width="535" height="432" alt="Tumble Bash"><span>Jogo de festa 3D pra derrubar os amigos. Online, na mesma tela ou contra bots.</span></h1>
+    <div class="acao">
+      <a class="baixar" href="https://github.com/Alisonfrl/tumble-bash-versoes/releases/latest/download/TumbleBash.exe">Baixar para Windows</a>
+      <p class="ficha" data-ficha>Versão 0.30.0 · 1008 MB · Grátis · Windows 10 ou 11 de 64 bits</p>
     </div>
   </div>
 </section>
 
-<section class="royale">
-  <h2>Battle Royale em duas ilhas</h2>
-  <p>Salte do avião, ache armas e fuja do gás. São até 40 na Cidade Serena e 20 na Ilha Aurora, contando os bots.</p>
-  <div class="fotos">
-    <figure><img src="img/salto.webp" width="1920" height="1080" loading="lazy" alt="Operadores de paraquedas sobre a Ilha Aurora, com o avião ao fundo"><figcaption>Escolha onde pousar</figcaption></figure>
-    <figure><img src="img/royale_primeira_pessoa.webp" width="1920" height="1080" loading="lazy" alt="Visão de quem joga, com a arma na mão e rivais à frente"><figcaption>Ache sua arma e mire</figcaption></figure>
-    <figure><img src="img/royale_cidade.webp" width="1920" height="1080" loading="lazy" alt="Troca de tiros entre operadores numa rua da Cidade Serena"><figcaption>Cidade Serena</figcaption></figure>
-    <figure><img src="img/royale_ilha.webp" width="1920" height="1080" loading="lazy" alt="Troca de tiros entre operadores na Ilha Aurora"><figcaption>Ilha Aurora</figcaption></figure>
+<section class="faixa" id="modos">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2>Quatro modos no menu</h2>
+      <p>Uma rodada rápida de minigames ou uma partida longa de Battle Royale. Você escolhe na hora.</p>
+    </div>
+    <div class="modos">
+<a class="modo" href="#minigames"><span class="quadro"><img src="img/festa.webp" width="1920" height="1080" loading="lazy" alt="Operadores se empurrando num minigame da Festa, com um navio pirata ao fundo"></span><span class="rotulo"><strong>Festa</strong>Passa por todos os minigames antes de repetir.</span></a>
+<a class="modo" href="#minigames"><span class="quadro"><img src="img/trocacao.webp" width="1920" height="1080" loading="lazy" alt="Operadores trocando tiros entre caixotes numa vila"></span><span class="rotulo"><strong>Trocação</strong>Os jogos de tiro, em primeira pessoa.</span></a>
+<a class="modo" href="#minigames"><span class="quadro"><img src="img/corrida.webp" width="1920" height="1080" loading="lazy" alt="Carrinhos disputando uma curva, com um operador na frente"></span><span class="rotulo"><strong>Corrida</strong>Campeonato de carrinhos: todas as pistas, cada chegada soma pontos e a última vale o dobro.</span></a>
+<a class="modo" href="#royale"><span class="quadro"><img src="img/royale_ilha.webp" width="1920" height="1080" loading="lazy" alt="Troca de tiros no gramado ao lado do farol da Ilha Aurora"></span><span class="rotulo"><strong>Battle Royale</strong>Salte na ilha, encontre armas e escape do gás.</span></a>
+    </div>
   </div>
 </section>
 
-<section class="juntos">
-  <img src="img/festa.webp" width="1920" height="1080" loading="lazy" alt="Operadores disputando um minigame da Festa">
-  <div>
-    <h2>Junte a turma do seu jeito</h2>
-    <dl>
-      <div><dt>Online</dt><dd>Crie uma sala e chame os amigos. As vagas que sobrarem ficam com os bots.</dd></div>
-      <div><dt>No mesmo PC</dt><dd>A tela se divide. Cada um usa um controle, ou alguém fica no teclado e mouse.</dd></div>
-      <div><dt>Sozinho</dt><dd>Enfrente os bots em três dificuldades ou experimente as armas no Treino.</dd></div>
-    </dl>
+<section class="faixa escuro" id="royale">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2 class="gigante">Battle Royale <span>em duas ilhas</span></h2>
+      <p>Todo mundo salta do avião, abre o paraquedas e sai atrás de arma. O gás vai fechando. Ganha quem sobrar, sozinho ou em equipe.</p>
+    </div>
+    <div class="salto"><img src="img/salto.webp" width="1920" height="1080" loading="lazy" alt="Operadores descendo de paraquedas sobre a Ilha Aurora, com o avião acima"></div>
+    <div class="ilhas">
+      <article class="ilha">
+        <span class="quadro"><img src="img/aerea_ilha_aurora.webp" width="1240" height="698" loading="lazy" alt="A Ilha Aurora vista do alto: praia, mata, vila e o farol"></span>
+        <h3>Ilha Aurora <small>até 20, contando os bots</small></h3>
+        <p>Praia, mata, vila e um farol listrado pra se achar de longe.</p>
+      </article>
+      <article class="ilha">
+        <span class="quadro"><img src="img/aerea_cidade_serena.webp" width="1240" height="698" loading="lazy" alt="A Cidade Serena vista do alto: ruas, prédios e praças"></span>
+        <h3>Cidade Serena <small>até 40, contando os bots</small></h3>
+        <p>Ruas largas, prédios, praças e esquina de sobra pra emboscada.</p>
+      </article>
+    </div>
+    <div class="dupla">
+      <article class="visao">
+        <span class="quadro"><img src="img/royale_primeira_pessoa.webp" width="1920" height="1080" loading="lazy" alt="Visão de quem joga: o fuzil nas mãos e três rivais na rua à frente"></span>
+        <h3>Você joga em primeira pessoa</h3>
+        <p>A arma na mão, a rua na frente e o rival na mira.</p>
+      </article>
+      <article class="revanche">
+        <h3>Revanche</h3>
+        <p class="grande">Caiu? Em 5 segundos você salta de novo.</p>
+        <ul>
+          <li><strong>Normal</strong><span>Caiu, está fora.</span></li>
+          <li><strong>Revanche</strong><span>Quem cai volta em queda livre, igual ao salto do avião. Cada volta tem uma recarga, e aos 6 minutos a Revanche fecha.</span></li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="instalar" id="instalar">
-  <h2>Instale em três passos</h2>
-  <ol>
-    <li><strong>Baixe e abra</strong>O arquivo se chama TumbleBash.exe.</li>
-    <li><strong>Libere no Windows</strong>Se aparecer “O Windows protegeu o seu computador”, clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso aparece porque o jogo ainda não tem um certificado pago.</li>
-    <li><strong>Clique em Instalar</strong>Não precisa de senha de administrador. O jogo abre em tela cheia e se atualiza sozinho.</li>
-  </ol>
-  <a class="baixar" href="https://github.com/Alisonfrl/tumble-bash-versoes/releases/latest/download/TumbleBash.exe">Baixar para Windows</a>
+<section class="faixa operadores" id="operadores">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2>Escolha seu operador</h2>
+      <p>Cada um com sua cara e sua roupa. Dá pra trocar no perfil quando quiser.</p>
+    </div>
+    <ul class="fila">
+<li><img src="img/operador_cozinheiro.webp" width="541" height="640" loading="lazy" alt="Dendê"><strong>Dendê</strong><span>Cozinha</span></li>
+<li><img src="img/operador_ninja.webp" width="253" height="640" loading="lazy" alt="Breu"><strong>Breu</strong><span>Noturno</span></li>
+<li><img src="img/operador_astronauta.webp" width="430" height="640" loading="lazy" alt="Órbita"><strong>Órbita</strong><span>Passeio na Lua</span></li>
+<li><img src="img/operador_executivo.webp" width="263" height="640" loading="lazy" alt="Peixoto"><strong>Peixoto</strong><span>Diretoria</span></li>
+<li><img src="img/operador_dj.webp" width="410" height="640" loading="lazy" alt="Chiado"><strong>Chiado</strong><span>Moletom do Som</span></li>
+<li><img src="img/operador_soldado.webp" width="319" height="640" loading="lazy" alt="Rocha"><strong>Rocha</strong><span>Patrulha</span></li>
+<li><img src="img/operador_bombeiro.webp" width="393" height="640" loading="lazy" alt="Brasa"><strong>Brasa</strong><span>Plantão</span></li>
+<li><img src="img/operador_esportista.webp" width="343" height="640" loading="lazy" alt="Pique"><strong>Pique</strong><span>Dia de Final</span></li>
+<li><img src="img/operador_vovo.webp" width="367" height="640" loading="lazy" alt="Dona Zuleide"><strong>Dona Zuleide</strong><span>Tricô</span></li>
+    </ul>
+  </div>
 </section>
 
-<section class="controles">
-  <h2>Controles</h2>
-  <table>
-    <thead><tr><th scope="col">Ação</th><th scope="col">Teclado e mouse</th><th scope="col">Xbox</th><th scope="col">PlayStation</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Andar</th><td>W A S D</td><td>Analógico esquerdo</td><td>Analógico esquerdo</td></tr>
-      <tr><th scope="row">Pular</th><td>Espaço</td><td>A</td><td>Cruz</td></tr>
-      <tr><th scope="row">Empurrar ou atirar</th><td>Botão esquerdo</td><td>RT</td><td>R2</td></tr>
-      <tr><th scope="row">Mirar</th><td>Botão direito</td><td>LT</td><td>L2</td></tr>
-      <tr><th scope="row">Rolar</th><td>Q</td><td>X</td><td>Quadrado</td></tr>
-      <tr><th scope="row">Recarregar</th><td>R</td><td>Y</td><td>Triângulo</td></tr>
-      <tr><th scope="row">Agachar</th><td>Ctrl</td><td>B</td><td>Círculo</td></tr>
-    </tbody>
-  </table>
+<section class="faixa" id="minigames">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2>31 minigames em 103 mapas</h2>
+      <p>Passe o mouse ou toque numa foto pra ver o jogo.</p>
+      <div class="filtros" role="group" aria-label="Mostrar só">
+        <button type="button" data-modo="" aria-pressed="true">Todos</button><button type="button" data-modo="corrida" aria-pressed="false">Corrida</button><button type="button" data-modo="tiro" aria-pressed="false">Trocação</button><button type="button" data-modo="ultimo_de_pe" aria-pressed="false">Último de pé</button>
+      </div>
+    </div>
+    <div class="vitrine">
+      <div class="destaque">
+        <img id="foto" src="img/capa.webp" width="960" height="540" loading="lazy" alt="">
+        <div class="linha">
+          <h3 id="nome" aria-live="polite"></h3>
+          <button type="button" class="seta volta" aria-label="Minigame anterior"></button>
+          <button type="button" class="seta" aria-label="Próximo minigame"></button>
+        </div>
+        <p id="objetivo"></p>
+        <p class="mapas" id="mapas"></p>
+      </div>
+      <div class="mosaico" role="group" aria-label="Minigames"><button type="button" data-i="0" aria-pressed="false" aria-label="Chão que some"><img src="img/mini_chao_que_some_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="1" aria-pressed="false" aria-label="Lá vem bola"><img src="img/mini_la_vem_bola_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="2" aria-pressed="false" aria-label="Corrida de carrinho"><img src="img/mini_corrida_de_carrinho_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="3" aria-pressed="false" aria-label="Empurra-empurra"><img src="img/mini_empurra_empurra_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="4" aria-pressed="false" aria-label="Pilares"><img src="img/mini_pilares_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="5" aria-pressed="false" aria-label="Arena de tiro"><img src="img/mini_arena_de_tiro_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="6" aria-pressed="false" aria-label="Gun game"><img src="img/mini_corrida_das_armas_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="7" aria-pressed="false" aria-label="Batata-bomba"><img src="img/mini_batata_bomba_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="8" aria-pressed="false" aria-label="Corrida maluca"><img src="img/mini_corrida_maluca_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="9" aria-pressed="false" aria-label="Olho do farol"><img src="img/mini_olho_do_farol_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="10" aria-pressed="false" aria-label="Piso esquecido"><img src="img/mini_piso_esquecido_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="11" aria-pressed="false" aria-label="Bala Contada"><img src="img/mini_bala_contada_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="12" aria-pressed="false" aria-label="Paus e pedras"><img src="img/mini_estaca_zero_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="13" aria-pressed="false" aria-label="Tiro ao alvo"><img src="img/mini_tiro_ao_alvo_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="14" aria-pressed="false" aria-label="Pipocada"><img src="img/mini_pipocada_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="15" aria-pressed="false" aria-label="Motocas de fita"><img src="img/mini_motocas_de_fita_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="16" aria-pressed="false" aria-label="Pernas bambas"><img src="img/mini_pernas_bambas_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="17" aria-pressed="false" aria-label="Detetive"><img src="img/mini_detetive_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="18" aria-pressed="false" aria-label="Gelo fino"><img src="img/mini_gelo_fino_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="19" aria-pressed="false" aria-label="Baile dos bonecos"><img src="img/mini_baile_dos_bonecos_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="20" aria-pressed="false" aria-label="Bola teimosa"><img src="img/mini_bola_teimosa_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="21" aria-pressed="false" aria-label="Demolição Total"><img src="img/mini_demolicao_total_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="22" aria-pressed="false" aria-label="Estoura Balão"><img src="img/mini_estoura_balao_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="23" aria-pressed="false" aria-label="Expresso do Caos"><img src="img/mini_expresso_do_caos_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="24" aria-pressed="false" aria-label="Guerra de Tinta"><img src="img/mini_guerra_de_tinta_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="25" aria-pressed="false" aria-label="Ladrões de galinha"><img src="img/mini_ladroes_de_galinha_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="26" aria-pressed="false" aria-label="Maré de barro"><img src="img/mini_mare_de_barro_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="27" aria-pressed="false" aria-label="Quem é a Caixa?"><img src="img/mini_quem_e_a_caixa_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="28" aria-pressed="false" aria-label="Rouba a Coroa"><img src="img/mini_rouba_a_coroa_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="29" aria-pressed="false" aria-label="Sumô de Neve"><img src="img/mini_sumo_de_neve_p.webp" width="288" height="162" loading="lazy" alt=""></button><button type="button" data-i="30" aria-pressed="false" aria-label="Vassoura Gigante"><img src="img/mini_vassoura_gigante_p.webp" width="288" height="162" loading="lazy" alt=""></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa jogar" id="jogar">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2>Do download à partida em três passos</h2>
+    </div>
+    <ol class="passos">
+      <li><strong>Baixe e abra</strong>O arquivo se chama TumbleBash.exe.</li>
+      <li><strong>Libere no Windows</strong>Se aparecer “O Windows protegeu o seu computador”, clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso aparece porque o jogo ainda não tem um certificado pago.</li>
+      <li><strong>Clique em Instalar</strong>Não precisa de senha de administrador. O jogo abre em tela cheia e se atualiza sozinho.</li>
+    </ol>
+    <div class="turma">
+      <h3>Junte a turma do seu jeito</h3>
+      <ul class="jeitos">
+        <li style="--cor:#d2483c"><strong>Online</strong>Crie uma sala e chame os amigos. As vagas que sobrarem ficam com os bots.</li>
+        <li style="--cor:#3673c4"><strong>Na mesma tela</strong>A tela se divide. Cada um usa um controle, ou alguém fica no teclado e mouse.</li>
+        <li style="--cor:#e6b13a"><strong>Contra bots</strong>Faltou gente? Os bots completam a partida, na dificuldade que você escolher. No Treino dá pra testar as armas com calma.</li>
+      </ul>
+    </div>
+    <div class="controles">
+      <div class="topo-c">
+        <h3>Controles</h3>
+        <div class="filtros" role="group" aria-label="Aparelho">
+          <button type="button" data-ver="teclado" aria-pressed="true">Teclado e mouse</button>
+          <button type="button" data-ver="xbox" aria-pressed="false">Xbox</button>
+          <button type="button" data-ver="ps" aria-pressed="false">PlayStation</button>
+        </div>
+      </div>
+      <dl class="teclas" data-ver="teclado">
+        <div><dt>Andar</dt><dd><kbd data-d="teclado">W A S D</kbd><kbd data-d="xbox">Analógico esquerdo</kbd><kbd data-d="ps">Analógico esquerdo</kbd></dd></div>
+        <div><dt>Pular</dt><dd><kbd data-d="teclado">Espaço</kbd><kbd data-d="xbox">A</kbd><kbd data-d="ps">Cruz</kbd></dd></div>
+        <div><dt>Empurrar ou atirar</dt><dd><kbd data-d="teclado">Botão esquerdo</kbd><kbd data-d="xbox">RT</kbd><kbd data-d="ps">R2</kbd></dd></div>
+        <div><dt>Mirar</dt><dd><kbd data-d="teclado">Botão direito</kbd><kbd data-d="xbox">LT</kbd><kbd data-d="ps">L2</kbd></dd></div>
+        <div><dt>Rolar</dt><dd><kbd data-d="teclado">Q</kbd><kbd data-d="xbox">X</kbd><kbd data-d="ps">Quadrado</kbd></dd></div>
+        <div><dt>Recarregar</dt><dd><kbd data-d="teclado">R</kbd><kbd data-d="xbox">Y</kbd><kbd data-d="ps">Triângulo</kbd></dd></div>
+        <div><dt>Agachar</dt><dd><kbd data-d="teclado">Ctrl</kbd><kbd data-d="xbox">B</kbd><kbd data-d="ps">Círculo</kbd></dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 </main>
-<footer>Tumble Bash está em desenvolvimento. <a href="https://github.com/Alisonfrl/tumble-bash-versoes/releases">Todas as versões</a></footer>
+
+<footer class="faixa escuro fecho">
+  <div class="miolo">
+    <img class="cena" src="img/royale_cidade.webp" width="1920" height="1080" loading="lazy" alt="Quatro operadores trocando tiros na praça da fonte da Cidade Serena">
+    <h2>Chama a turma</h2>
+    <p>O jogo é grátis e está em português. Baixa um, cria a sala e passa o código pros outros.</p>
+    <a class="baixar" href="https://github.com/Alisonfrl/tumble-bash-versoes/releases/latest/download/TumbleBash.exe">Baixar para Windows</a>
+    <p class="ficha" data-ficha>Versão 0.30.0 · 1008 MB · Grátis · Windows 10 ou 11 de 64 bits</p>
+    <div class="rodape">
+      <span>Tumble Bash está em desenvolvimento.</span>
+      <span><a href="https://github.com/Alisonfrl/tumble-bash-versoes/releases">Todas as versões</a> · Fonte Fredoka, <a href="OFL.txt">licença OFL</a></span>
+    </div>
+  </div>
+</footer>
 
 <script>
-const JOGOS = [{"nome": "Chão que some", "objetivo": "Seja o último de pé enquanto o piso desaba.", "mapas": [["ruina_vulcao", "Ruína no vulcão"], ["lago_congelado", "Lago congelado"], ["estacao_orbital", "Estação orbital"], ["mesa_de_doces", "Mesa de doces"], ["templo_perdido", "Templo Perdido"]]}, {"nome": "Lá vem bola", "objetivo": "Defenda sua linha e seja o último com vidas.", "mapas": [["laje_do_varal", "Laje do varal"], ["lagoa_das_lanternas", "Lagoa das lanternas"]]}, {"nome": "Corrida de carrinho", "objetivo": "Complete todas as voltas antes dos rivais.", "mapas": [["baia_das_boias", "Baía das boias"], ["serra_da_geada", "Serra da geada"], ["cidade_de_brinquedo", "Cidade de brinquedo"], ["fazenda_da_colheita", "Fazenda da colheita"], ["parque_das_voltas", "Parque das voltas"], ["canion_vermelho", "Cânion vermelho"], ["vila_dos_doces", "Vila dos doces"], ["estacao_lunar", "Estação lunar"]]}, {"nome": "Empurra-empurra", "objetivo": "Derrube os rivais e seja o último na arena.", "mapas": [["ringue_nas_nuvens", "Ringue nas nuvens"], ["plataforma_do_porto", "Plataforma do porto"], ["arquipelago", "Arquipélago"], ["fliperama", "Fliperama gigante"], ["piano", "Piano gigante"], ["navio_pirata", "Navio Pirata"]]}, {"nome": "Pilares", "objetivo": "Derrube os rivais e seja o último nos pilares.", "mapas": [["agulhas", "Agulhas de pedra"], ["chamines", "Chaminés da vila"], ["floresta", "Floresta suspensa"], ["vendaval", "Picos nevados"], ["geiseres", "Vale dos gêiseres"]]}, {"nome": "Arena de tiro", "objetivo": "Derrube mais rivais antes do fim da partida.", "mapas": [["armazem", "Armazém"], ["mirante", "Mirante"], ["base_polar", "Base polar"], ["fundo_do_mar", "Fundo do mar"], ["cargueiro", "Cargueiro"], ["vila_do_deserto", "Vila do deserto"], ["castelo_medieval", "Castelo Medieval"]]}, {"nome": "Gun game", "objetivo": "Avance pelas armas e faça a última eliminação com o machado.", "mapas": [["casarao", "Casarão"], ["pedreira", "Pedreira"], ["obra_na_cidade", "Obra na cidade"], ["quarto_gigante", "Quarto gigante"], ["cargueiro", "Cargueiro"], ["vila_do_deserto", "Vila do deserto"], ["vinicola", "Vinícola"]]}, {"nome": "Batata-bomba", "objetivo": "Passe a bomba por contato antes que ela exploda.", "mapas": [["praca_da_vila", "Praça da vila"], ["conves_do_navio", "Convés do navio"], ["museu_a_noite", "Museu à noite"], ["templo_do_deserto", "Templo no deserto"]]}, {"nome": "Corrida maluca", "objetivo": "Cruze a linha de chegada em primeiro lugar.", "mapas": [["telhados_da_vila", "Telhados da vila"], ["fabrica_de_brinquedos", "Fábrica de brinquedos"], ["ladeira_nevada", "Ladeira nevada"], ["rio_das_jangadas", "Rio das jangadas"]]}, {"nome": "Olho do farol", "objetivo": "Chegue ao farol. Pare na luz e avance na sombra.", "mapas": [["ilha_do_farol", "Ilha do farol"], ["observatorio", "Observatório no deserto"], ["teleferico", "Teleférico na neve"]]}, {"nome": "Piso esquecido", "objetivo": "Memorize o piso e fique sobre a figura pedida.", "mapas": [["estacao_de_trem", "Estação de trem"], ["cozinha_gigante", "Cozinha gigante"]]}, {"nome": "Bala Contada", "objetivo": "Sobreviva com uma flecha e três vidas.", "mapas": [["armazem", "Armazém"], ["mirante", "Mirante"], ["base_polar", "Base polar"], ["fundo_do_mar", "Fundo do mar"], ["cargueiro", "Cargueiro"], ["vila_do_deserto", "Vila do deserto"], ["estufa", "Estufa"]]}, {"nome": "Paus e pedras", "objetivo": "Derrube rivais e termine com mais pontos.", "mapas": [["acampamento", "Acampamento"], ["serraria", "Serraria"]]}, {"nome": "Tiro ao alvo", "objetivo": "Some pontos acertando os alvos azuis e dourados.", "mapas": [["barraca", "Barraca do parque"], ["patio", "Pátio das janelas"], ["casa_assombrada", "Casa assombrada"], ["copa_das_arvores", "Copa das árvores"], ["torre_do_relogio", "Torre do relógio"]]}, {"nome": "Pipocada", "objetivo": "Use as panelas de pipoca para ser o último de pé.", "mapas": [["terreiro_de_milho", "Terreiro de milho"], ["saguao_do_cinema", "Saguão do cinema"]]}, {"nome": "Motocas de fita", "objetivo": "Sobreviva sem tocar nas fitas das motocas.", "mapas": [["patio_do_recreio", "Pátio do recreio"], ["picadeiro_das_motocas", "Picadeiro das motocas"]]}, {"nome": "Pernas bambas", "objetivo": "Chegue primeiro sem perder o equilíbrio.", "mapas": [["quintal_de_colchoes", "Quintal de colchões"], ["fabrica_de_gelatina", "Fábrica de gelatina"]]}, {"nome": "Detetive", "objetivo": "Como detetive, identifique os jogadores entre os figurantes.", "mapas": [["detetive_loja", "Loja de tecidos"], ["detetive_festa", "Festa junina"]]}, {"nome": "Gelo fino", "objetivo": "Use bolas de neve para deixar os rivais fora do gelo.", "mapas": [["banquisa_ao_entardecer", "Banquisa ao entardecer"], ["enseada_dos_pescadores", "Enseada dos pescadores"]]}, {"nome": "Baile dos bonecos", "objetivo": "Carimbe as cinco mesas e descubra quem está disfarçado.", "mapas": [["loja_de_tecidos", "Loja de tecidos"], ["festa_junina", "Festa junina"]]}, {"nome": "Battle Royale", "objetivo": "Sobreviva até o fim, a sós ou em equipe!", "mapas": [["ilha_aurora", "Ilha Aurora"], ["cidade_serena", "Cidade Serena"]]}, {"nome": "Bola teimosa", "objetivo": "Marque mais gols que o outro time com a bola gigante.", "mapas": [["varzea", "Campinho de várzea"], ["piscina", "Piscina vazia"]]}, {"nome": "Demolição Total", "objetivo": "Bata nos carros e seja o último na arena.", "mapas": [["ferro-velho", "Ferro-velho"], ["cobertura_de_predio", "Cobertura de prédio"], ["vulcao", "Vulcão"], ["doca_dos_guindastes", "Doca dos Guindastes"]]}, {"nome": "Estoura Balão", "objetivo": "Estoure os três balões dos rivais com empurrões.", "mapas": [["festa_infantil", "Festa infantil"], ["circo", "Circo"], ["parque_de_diversoes", "Parque de diversões"], ["praca_da_vila", "Praça da vila"], ["conves_do_navio", "Convés do navio"], ["museu_a_noite", "Museu à noite"], ["templo_do_deserto", "Templo no deserto"]]}, {"nome": "Expresso do Caos", "objetivo": "Seja o último sobre o trem.", "mapas": [["velho_oeste", "Velho Oeste"], ["montanhas_nevadas", "Montanhas nevadas"], ["cidade_futurista", "Cidade futurista"]]}, {"nome": "Guerra de Tinta", "objetivo": "Termine com mais piso da sua cor.", "mapas": [["parque_de_skate", "Parque de skate"], ["praca_urbana", "Praça urbana"], ["shopping", "Shopping"], ["terreiro_de_milho", "Terreiro de milho"], ["saguao_do_cinema", "Saguão do cinema"]]}, {"nome": "Ladrões de galinha", "objetivo": "Termine com mais galinhas no seu ninho.", "mapas": [["sitio", "Sítio"], ["mercadao", "Mercadão"]]}, {"nome": "Maré de barro", "objetivo": "Limpo foge, barro pega. Quem for pego vira barro e caça os outros.", "mapas": [["olaria", "Olaria"], ["manguezal", "Manguezal"]]}, {"nome": "Quem é a Caixa?", "objetivo": "Encontre os disfarçados e escape na sua vez de se esconder.", "mapas": [["supermercado", "Supermercado"], ["escritorio", "Escritório"], ["mansao", "Mansão"]]}, {"nome": "Rouba a Coroa", "objetivo": "Segure a coroa para marcar um ponto por segundo.", "mapas": [["castelo_da_coroa", "Pátio das bandeiras"], ["parque_aquatico", "Parque aquático"], ["templo_da_coroa", "Santuário das quatro luas"], ["praca_da_vila", "Praça da vila"], ["conves_do_navio", "Convés do navio"], ["museu_a_noite", "Museu à noite"], ["templo_do_deserto", "Templo no deserto"]]}, {"nome": "Sumô de Neve", "objetivo": "Derrube os rivais e seja a última bola na plataforma.", "mapas": [["pico_polar", "Pico Polar"], ["crista_gelada", "Crista Gelada"]]}, {"nome": "Vassoura Gigante", "objetivo": "Pule a barra baixa e se agache sob a alta.", "mapas": [["plataforma_oceanica", "Plataforma oceânica"], ["fabrica", "Fábrica"], ["espaco_sideral", "Espaço sideral"], ["relogio_da_torre", "Relógio da torre"], ["lago_das_vitorias_regias", "Lago das vitórias-régias"]]}];
+const JOGOS = [{"id": "chao_que_some", "nome": "Chão que some", "objetivo": "Seja o último de pé enquanto o piso desaba.", "mapas": ["Ruína no vulcão", "Lago congelado", "Estação orbital", "Mesa de doces", "Templo Perdido"], "modos": ["ultimo_de_pe"]}, {"id": "la_vem_bola", "nome": "Lá vem bola", "objetivo": "Defenda sua linha e seja o último com vidas.", "mapas": ["Laje do varal", "Lagoa das lanternas"], "modos": ["ultimo_de_pe"]}, {"id": "corrida_de_carrinho", "nome": "Corrida de carrinho", "objetivo": "Complete todas as voltas antes dos rivais.", "mapas": ["Baía das boias", "Serra da geada", "Cidade de brinquedo", "Fazenda da colheita", "Parque das voltas", "Cânion vermelho", "Vila dos doces", "Estação lunar"], "modos": ["corrida"]}, {"id": "empurra_empurra", "nome": "Empurra-empurra", "objetivo": "Derrube os rivais e seja o último na arena.", "mapas": ["Ringue nas nuvens", "Plataforma do porto", "Arquipélago", "Fliperama gigante", "Piano gigante", "Navio Pirata"], "modos": ["ultimo_de_pe"]}, {"id": "pilares", "nome": "Pilares", "objetivo": "Derrube os rivais e seja o último nos pilares.", "mapas": ["Agulhas de pedra", "Chaminés da vila", "Floresta suspensa", "Picos nevados", "Vale dos gêiseres"], "modos": ["ultimo_de_pe"]}, {"id": "arena_de_tiro", "nome": "Arena de tiro", "objetivo": "Derrube mais rivais antes do fim da partida.", "mapas": ["Armazém", "Mirante", "Base polar", "Fundo do mar", "Cargueiro", "Vila do deserto", "Castelo Medieval"], "modos": ["tiro"]}, {"id": "corrida_das_armas", "nome": "Gun game", "objetivo": "Avance pelas armas e faça a última eliminação com o machado.", "mapas": ["Casarão", "Pedreira", "Obra na cidade", "Quarto gigante", "Cargueiro", "Vila do deserto", "Vinícola"], "modos": ["tiro"]}, {"id": "batata_bomba", "nome": "Batata-bomba", "objetivo": "Passe a bomba por contato antes que ela exploda.", "mapas": ["Praça da vila", "Convés do navio", "Museu à noite", "Templo no deserto"], "modos": ["ultimo_de_pe"]}, {"id": "corrida_maluca", "nome": "Corrida maluca", "objetivo": "Cruze a linha de chegada em primeiro lugar.", "mapas": ["Telhados da vila", "Fábrica de brinquedos", "Ladeira nevada", "Rio das jangadas"], "modos": []}, {"id": "olho_do_farol", "nome": "Olho do farol", "objetivo": "Chegue ao farol. Pare na luz e avance na sombra.", "mapas": ["Ilha do farol", "Observatório no deserto", "Teleférico na neve"], "modos": []}, {"id": "piso_esquecido", "nome": "Piso esquecido", "objetivo": "Memorize o piso e fique sobre a figura pedida.", "mapas": ["Estação de trem", "Cozinha gigante"], "modos": ["ultimo_de_pe"]}, {"id": "bala_contada", "nome": "Bala Contada", "objetivo": "Sobreviva com uma flecha e três vidas.", "mapas": ["Armazém", "Mirante", "Base polar", "Fundo do mar", "Cargueiro", "Vila do deserto", "Estufa"], "modos": []}, {"id": "estaca_zero", "nome": "Paus e pedras", "objetivo": "Derrube rivais e termine com mais pontos.", "mapas": ["Acampamento", "Serraria"], "modos": ["tiro"]}, {"id": "tiro_ao_alvo", "nome": "Tiro ao alvo", "objetivo": "Some pontos acertando os alvos azuis e dourados.", "mapas": ["Barraca do parque", "Pátio das janelas", "Casa assombrada", "Copa das árvores", "Torre do relógio"], "modos": []}, {"id": "pipocada", "nome": "Pipocada", "objetivo": "Use as panelas de pipoca para ser o último de pé.", "mapas": ["Terreiro de milho", "Saguão do cinema"], "modos": ["ultimo_de_pe"]}, {"id": "motocas_de_fita", "nome": "Motocas de fita", "objetivo": "Sobreviva sem tocar nas fitas das motocas.", "mapas": ["Pátio do recreio", "Picadeiro das motocas"], "modos": ["ultimo_de_pe"]}, {"id": "pernas_bambas", "nome": "Pernas bambas", "objetivo": "Chegue primeiro sem perder o equilíbrio.", "mapas": ["Quintal de colchões", "Fábrica de gelatina"], "modos": []}, {"id": "detetive", "nome": "Detetive", "objetivo": "Como detetive, identifique os jogadores entre os figurantes.", "mapas": ["Loja de tecidos", "Festa junina"], "modos": []}, {"id": "gelo_fino", "nome": "Gelo fino", "objetivo": "Use bolas de neve para deixar os rivais fora do gelo.", "mapas": ["Banquisa ao entardecer", "Enseada dos pescadores"], "modos": ["ultimo_de_pe"]}, {"id": "baile_dos_bonecos", "nome": "Baile dos bonecos", "objetivo": "Carimbe as cinco mesas e descubra quem está disfarçado.", "mapas": ["Loja de tecidos", "Festa junina"], "modos": []}, {"id": "bola_teimosa", "nome": "Bola teimosa", "objetivo": "Marque mais gols que o outro time com a bola gigante.", "mapas": ["Campinho de várzea", "Piscina vazia"], "modos": []}, {"id": "demolicao_total", "nome": "Demolição Total", "objetivo": "Bata nos carros e seja o último na arena.", "mapas": ["Ferro-velho", "Cobertura de prédio", "Vulcão", "Doca dos Guindastes"], "modos": []}, {"id": "estoura_balao", "nome": "Estoura Balão", "objetivo": "Estoure os três balões dos rivais com empurrões.", "mapas": ["Festa infantil", "Circo", "Parque de diversões", "Praça da vila", "Convés do navio", "Museu à noite", "Templo no deserto"], "modos": []}, {"id": "expresso_do_caos", "nome": "Expresso do Caos", "objetivo": "Seja o último sobre o trem.", "mapas": ["Velho Oeste", "Montanhas nevadas", "Cidade futurista"], "modos": []}, {"id": "guerra_de_tinta", "nome": "Guerra de Tinta", "objetivo": "Termine com mais piso da sua cor.", "mapas": ["Parque de skate", "Praça urbana", "Shopping", "Terreiro de milho", "Saguão do cinema"], "modos": []}, {"id": "ladroes_de_galinha", "nome": "Ladrões de galinha", "objetivo": "Termine com mais galinhas no seu ninho.", "mapas": ["Sítio", "Mercadão"], "modos": []}, {"id": "mare_de_barro", "nome": "Maré de barro", "objetivo": "Limpo foge, barro pega. Quem for pego vira barro e caça os outros.", "mapas": ["Olaria", "Manguezal"], "modos": []}, {"id": "quem_e_a_caixa", "nome": "Quem é a Caixa?", "objetivo": "Encontre os disfarçados e escape na sua vez de se esconder.", "mapas": ["Supermercado", "Escritório", "Mansão"], "modos": []}, {"id": "rouba_a_coroa", "nome": "Rouba a Coroa", "objetivo": "Segure a coroa para marcar um ponto por segundo.", "mapas": ["Pátio das bandeiras", "Parque aquático", "Santuário das quatro luas", "Praça da vila", "Convés do navio", "Museu à noite", "Templo no deserto"], "modos": []}, {"id": "sumo_de_neve", "nome": "Sumô de Neve", "objetivo": "Derrube os rivais e seja a última bola na plataforma.", "mapas": ["Pico Polar", "Crista Gelada"], "modos": ["ultimo_de_pe"]}, {"id": "vassoura_gigante", "nome": "Vassoura Gigante", "objetivo": "Pule a barra baixa e se agache sob a alta.", "mapas": ["Plataforma oceânica", "Fábrica", "Espaço sideral", "Relógio da torre", "Lago das vitórias-régias"], "modos": []}];
 const $ = (s) => document.querySelector(s);
-const alturas = [100, 100, 72, 100, 40, 88, 100, 100, 26, 64, 100, 100, 52, 100];
-$(".chao").innerHTML = alturas.map((a, n) => `<i style="--a:${a};--n:${n}"></i>`).join("");
+const $$ = (s) => [...document.querySelectorAll(s)];
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const botoes = (pai, nomes, aoEscolher) => {
-  pai.replaceChildren(...nomes.map((nome, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = nome;
-    b.onclick = () => {
-      [...pai.children].forEach((o) => o.setAttribute("aria-pressed", o === b));
-      aoEscolher(i);
-    };
-    return b;
-  }));
-  pai.children[0].click();
-};
-botoes($(".lista"), JOGOS.map((j) => j.nome), (i) => {
+// Minigames: a foto grande acompanha o mosaico.
+const pecas = $$(".mosaico button");
+let atual = -1, filtro = "";
+const mostrar = (i) => {
+  if (i === atual || !JOGOS[i]) return;
+  atual = i;
   const jogo = JOGOS[i];
+  $("#foto").src = `img/mini_${jogo.id}.webp`;
+  $("#foto").alt = `${jogo.nome}`;
   $("#nome").textContent = jogo.nome;
   $("#objetivo").textContent = jogo.objetivo;
-  botoes($(".mapas"), jogo.mapas.map((m) => m[1]), (k) => {
-    $("#foto").src = `img/${jogo.mapas[k][0]}.webp`;
-    $("#foto").alt = `${jogo.nome} no mapa ${jogo.mapas[k][1]}`;
-  });
+  $("#mapas").textContent = jogo.mapas.length ? `${jogo.mapas.length > 1 ? "Mapas" : "Mapa"}: ${jogo.mapas.join(", ")}` : "";
+  pecas.forEach((p, n) => p.setAttribute("aria-pressed", n === i));
+};
+const visiveis = () => JOGOS.map((j, i) => i).filter((i) => !filtro || JOGOS[i].modos.includes(filtro));
+const andar = (passo) => {
+  const lista = visiveis();
+  mostrar(lista[(lista.indexOf(atual) + passo + lista.length) % lista.length]);
+};
+pecas.forEach((p, i) => {
+  p.addEventListener("click", () => mostrar(i));
+  p.addEventListener("focus", () => mostrar(i));
+  p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") mostrar(i); });
+});
+$(".seta.volta").onclick = () => andar(-1);
+$(".seta:not(.volta)").onclick = () => andar(1);
+$$("#minigames .filtros button").forEach((b) => b.onclick = () => {
+  filtro = b.dataset.modo;
+  $$("#minigames .filtros button").forEach((o) => o.setAttribute("aria-pressed", o === b));
+  const lista = visiveis();
+  pecas.forEach((p, i) => p.classList.toggle("fora", !lista.includes(i)));
+  if (!lista.includes(atual)) mostrar(lista[0]);
+});
+mostrar(0);
+
+// Controles: um aparelho por vez.
+$$(".controles .filtros button").forEach((b) => b.onclick = () => {
+  $(".teclas").dataset.ver = b.dataset.ver;
+  $$(".controles .filtros button").forEach((o) => o.setAttribute("aria-pressed", o === b));
 });
 
+// Operadores entram em fila uma vez, quando a seção aparece.
+const fila = $(".fila");
+[...fila.children].forEach((li, n) => li.style.setProperty("--n", n));
+if (!calmo && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anima");
+  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { fila.classList.add("entrou"); o.disconnect(); } }, { threshold: .25 }).observe(fila);
+}
+
+// Vídeo do topo: só depois da página pronta, e nunca com economia de dados.
+const palco = $(".palco-topo");
+const rede = navigator.connection || {};
+if (palco.dataset.video && !calmo && !rede.saveData && !/2g/.test(rede.effectiveType || "")) {
+  addEventListener("load", () => {
+    const video = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", src: palco.dataset.video });
+    video.setAttribute("aria-hidden", "true");
+    palco.append(video);
+    video.addEventListener("playing", () => {
+      video.classList.add("rodando");
+      const pausa = Object.assign(document.createElement("button"), { type: "button", className: "pausa" });
+      pausa.setAttribute("aria-label", "Pausar o vídeo");
+      pausa.setAttribute("aria-pressed", "false");
+      pausa.onclick = () => {
+        const parar = !video.paused;
+        parar ? video.pause() : video.play();
+        pausa.setAttribute("aria-pressed", parar);
+        pausa.setAttribute("aria-label", parar ? "Continuar o vídeo" : "Pausar o vídeo");
+      };
+      palco.append(pausa);
+    }, { once: true });
+  });
+}
+
+// Versão e tamanho do instalador mais novo.
 fetch("https://api.github.com/repos/Alisonfrl/tumble-bash-versoes/releases/latest").then((r) => r.ok ? r.json() : null).then((v) => {
   const jogo = v?.assets.find((a) => a.name === "TumbleBash.exe");
-  if (jogo) $("#ficha").textContent = `Versão ${v.tag_name.slice(1)}, ${Math.round(jogo.size / 1048576)} MB. Grátis, para Windows 10 ou 11 de 64 bits`;
+  if (jogo) $$("[data-ficha]").forEach((p) => p.textContent = `Versão ${v.tag_name.replace(/^v/, "")} · ${Math.round(jogo.size / 1048576)} MB · Grátis · Windows 10 ou 11 de 64 bits`);
 }).catch(() => {});
 </script>
 </body>
